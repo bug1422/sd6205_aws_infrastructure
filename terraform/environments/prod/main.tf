@@ -39,13 +39,3 @@ module "jenkins" {
   depends_on = [module.vpc, module.ecr]
 }
 
-module "image_updater" {
-  source = "../../modules/image-updater"
-
-  project_name            = var.project_name
-  cluster_name            = module.eks.cluster_name
-  cluster_arn             = module.eks.cluster_arn
-  frontend_repository_arn = module.ecr.repository_arns["frontend"]
-
-  depends_on = [module.eks, module.ecr]
-}

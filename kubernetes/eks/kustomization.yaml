@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: msa-gitops
+resources:
+  - ../base
+  - storage-class.yaml
+
+# Jenkins updates these two image references after publishing each build.
+images:
+  - name: sd6205-msa/frontend
+    newName: 982786523310.dkr.ecr.ap-southeast-1.amazonaws.com/sd6205-msa/frontend
+    newTag: latest
+  - name: sd6205-msa/backend
+    newName: 982786523310.dkr.ecr.ap-southeast-1.amazonaws.com/sd6205-msa/backend
+    newTag: latest

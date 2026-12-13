@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: todo-app
+  namespace: argocd
+spec:
+  description: Todo application GitOps deployment
+  sourceRepos:
+    - https://github.com/bug1422/sd6205_aws_infrastructure.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: msa-gitops
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+      name: msa-gitops
+    - group: storage.k8s.io
+      kind: StorageClass
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: PersistentVolumeClaim
+    - group: apps
+      kind: Deployment
+    - group: apps
+      kind: StatefulSet
