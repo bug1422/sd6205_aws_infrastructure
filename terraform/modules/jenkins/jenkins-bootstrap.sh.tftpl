@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+exec > >(tee -a /var/log/jenkins-bootstrap.log) 2>&1
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y ca-certificates curl gnupg openjdk-21-jre git unzip
+
+# Docker Engine provides the daemon used by the Jenkins Docker CLI builds.
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+chmod a+r /etc/apt/keyrings/docker.asc
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
+  > /etc/apt/sources.list.d/docker.list
+
+# Jenkins LTS repository.
+install -m 0755 -d /usr/share/keyrings
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key \
+  -o /usr/share/keyrings/jenkins-keyring.asc
+chmod 0644 /usr/share/keyrings/jenkins-keyring.asc
+echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/" \
+  > /etc/apt/sources.list.d/jenkins.list
+
+# Node.js 22 is used by the app test stages.
+curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+apt-get update
+apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin jenkins nodejs
+
+# AWS CLI v2 is required by ci/publish-ecr.sh.
+curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip
+unzip -q /tmp/awscliv2.zip -d /tmp
+/tmp/aws/install
+rm -rf /tmp/aws /tmp/awscliv2.zip
+
+# Kustomize is used to edit and validate the GitOps repository before push.
+curl -fsSL "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/v5.6.0/kustomize_v5.6.0_linux_amd64.tar.gz" \
+  | tar -xz -C /usr/local/bin kustomize
+chmod 0755 /usr/local/bin/kustomize
+
+usermod -aG docker jenkins
+systemctl enable --now docker
+systemctl enable jenkins
+systemctl restart jenkins
+
+echo "Jenkins bootstrap complete. Configure Jenkins through an authenticated SSM port-forwarding session."

@@ -1,0 +1,13 @@
+aws_region     = "ap-southeast-1"
+aws_account_id = "000000000000"
+operator_cidr  = "203.0.113.10/32"
+project_name = "sd6205-msa"
+environment = "prod"
+jenkins_namespace = "sd6205_jenkins"
+enable_nat_gateway = true
+
+# Change these only if your lab has different sizing or version requirements.
+# kubernetes_version    = "1.36"
+# jenkins_instance_type = "t3.medium"
+# node_instance_type    = "t3.medium"
+# node_count            = 2
