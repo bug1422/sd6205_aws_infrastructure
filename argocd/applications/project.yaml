@@ -27,3 +27,5 @@ spec:
       kind: Deployment
     - group: apps
       kind: StatefulSet
+    - group: monitoring.coreos.com
+      kind: ServiceMonitor

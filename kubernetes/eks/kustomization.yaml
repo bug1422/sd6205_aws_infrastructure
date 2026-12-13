@@ -4,6 +4,7 @@ namespace: msa-gitops
 resources:
 - ../base
 - storage-class.yaml
+- monitoring/prometheus/eks/servicemonitor.yaml
 
 configMapGenerator:
   - name: todo-grafana-dashboard

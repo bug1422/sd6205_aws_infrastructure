@@ -22,7 +22,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "up{job=\"todo-backend\"}",
+          "expr": "up{job=\"app-backend\"}",
           "instant": true,
           "legendFormat": "{{instance}}"
         }
@@ -53,7 +53,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "100 * rate(process_cpu_seconds_total{job=\"todo-backend\"}[5m])",
+          "expr": "100 * rate(process_cpu_seconds_total{job=\"app-backend\"}[5m])",
           "instant": true,
           "legendFormat": "{{instance}}"
         }
@@ -77,7 +77,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "process_resident_memory_bytes{job=\"todo-backend\"}",
+          "expr": "process_resident_memory_bytes{job=\"app-backend\"}",
           "instant": true,
           "legendFormat": "{{instance}}"
         }
@@ -100,7 +100,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (method) (rate(todo_http_request_duration_seconds_count{job=\"todo-backend\"}[5m]))",
+          "expr": "sum by (method) (rate(todo_http_request_duration_seconds_count{job=\"app-backend\"}[5m]))",
           "legendFormat": "{{method}}"
         }
       ],
@@ -123,7 +123,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(todo_http_request_duration_seconds_bucket{job=\"todo-backend\"}[5m])))",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(todo_http_request_duration_seconds_bucket{job=\"app-backend\"}[5m])))",
           "legendFormat": "p95"
         }
       ],
