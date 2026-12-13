@@ -5,6 +5,15 @@ resources:
   - ../base
   - storage-class.yaml
 
+configMapGenerator:
+  - name: todo-grafana-dashboard
+    files:
+      - ../../monitoring/grafana/dashboards/dashboard.json
+    options:
+      disableNameSuffixHash: true
+      labels:
+        grafana_dashboard: "1"
+
 # Jenkins updates these two image references after publishing each build.
 images:
   - name: sd6205-msa/frontend
