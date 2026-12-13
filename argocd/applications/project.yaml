@@ -18,6 +18,8 @@ spec:
       kind: StorageClass
   namespaceResourceWhitelist:
     - group: ""
+      kind: ConfigMap
+    - group: ""
       kind: Service
     - group: ""
       kind: PersistentVolumeClaim

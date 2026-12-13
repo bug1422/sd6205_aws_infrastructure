@@ -8,7 +8,7 @@ resources:
 configMapGenerator:
   - name: todo-grafana-dashboard
     files:
-      - ../../monitoring/grafana/dashboards/dashboard.json
+      - ./monitoring/grafana/dashboards/dashboard.json
     options:
       disableNameSuffixHash: true
       labels:
