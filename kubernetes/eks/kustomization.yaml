@@ -2,8 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: msa-gitops
 resources:
-  - ../base
-  - storage-class.yaml
+- ../base
+- storage-class.yaml
 
 configMapGenerator:
   - name: todo-grafana-dashboard
@@ -16,9 +16,9 @@ configMapGenerator:
 
 # Jenkins updates these two image references after publishing each build.
 images:
-  - name: sd6205-msa/frontend
-    newName: 982786523310.dkr.ecr.ap-southeast-1.amazonaws.com/sd6205-msa/frontend
-    newTag: latest
-  - name: sd6205-msa/backend
-    newName: 982786523310.dkr.ecr.ap-southeast-1.amazonaws.com/sd6205-msa/backend
-    newTag: latest
+- name: sd6205-msa/backend
+  newName: 982786523310.dkr.ecr.ap-southeast-1.amazonaws.com/sd6205-msa/backend
+  newTag: f111214534d090ccef764706e8f454e8a576f03c
+- name: sd6205-msa/frontend
+  newName: 982786523310.dkr.ecr.ap-southeast-1.amazonaws.com/sd6205-msa/frontend
+  newTag: f111214534d090ccef764706e8f454e8a576f03c
